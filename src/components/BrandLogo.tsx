@@ -8,7 +8,7 @@ export function BrandLogo({ dark = false }: { dark?: boolean }) {
         <span className="relative text-sm font-black tracking-tight text-white">DM</span>
       </div>
       <div className="flex flex-col leading-none">
-        <span className={`text-base font-extrabold tracking-tight ${dark ? "text-white" : "text-[#180b29]"}`}>
+        <span className={`text-base font-extrabold tracking-tight ${dark ? "text-white" : "text-[#0f172a]"}`}>
           DigitalMasW
         </span>
         <span className={`text-[10px] font-semibold uppercase tracking-widest ${dark ? "text-purple-300" : "text-purple-600"}`}>

@@ -47,7 +47,7 @@ export default function AdBudgetPage() {
             </label>
           </div>
 
-          <div className="rounded-2xl bg-[#180b29] p-6 text-white space-y-4">
+          <div className="rounded-2xl bg-[#0f172a] p-6 text-white space-y-4">
             <p className="text-xs font-bold uppercase tracking-wider text-purple-300">Campaign Forecast</p>
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-white/10 p-3">

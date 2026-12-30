@@ -121,7 +121,7 @@ export default function CampaignLinkPage() {
           <div className="md:col-span-5 flex flex-col items-center justify-center rounded-2xl bg-white p-6 border border-purple-100 space-y-3">
             {qrPng && <img src={qrPng} alt="Campaign QR" className="h-44 w-44" />}
             {qrPng && (
-              <a href={qrPng} download={`utm-${campaign || "qr"}.png`} className="rounded-full bg-[#180b29] px-5 py-2 text-xs font-bold text-white">
+              <a href={qrPng} download={`utm-${campaign || "qr"}.png`} className="rounded-full bg-[#0f172a] px-5 py-2 text-xs font-bold text-white">
                 Download Poster QR
               </a>
             )}

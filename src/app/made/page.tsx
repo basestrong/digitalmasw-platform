@@ -6,7 +6,7 @@ import { MADE_FILMS } from "@/lib/catalog";
 
 export default function MadeIndexPage() {
   return (
-    <div className="min-h-screen bg-[#140822] text-white">
+    <div className="min-h-screen bg-[#0b1220] text-white">
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 pt-32 pb-20 space-y-10">
         <div className="max-w-2xl space-y-3">

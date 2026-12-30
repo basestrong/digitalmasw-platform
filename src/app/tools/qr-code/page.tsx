@@ -10,7 +10,7 @@ type QrMode = "url" | "upi" | "wifi" | "vcard" | "text";
 
 function ensureReadableHex(hex: string): { safe: string; darkened: boolean } {
   const clean = hex.replace("#", "");
-  if (clean.length !== 6) return { safe: "#180b29", darkened: false };
+  if (clean.length !== 6) return { safe: "#0f172a", darkened: false };
   const r = parseInt(clean.slice(0, 2), 16);
   const g = parseInt(clean.slice(2, 4), 16);
   const b = parseInt(clean.slice(4, 6), 16);
@@ -141,7 +141,7 @@ export default function QrCodeMakerPage() {
             {qrPng && <img src={qrPng} alt="Generated QR" className="h-48 w-48" />}
             <div className="flex gap-2 w-full">
               {qrPng && (
-                <a href={qrPng} download={`qr-${mode}.png`} className="flex-1 text-center rounded-full bg-[#180b29] py-2 text-xs font-bold text-white">
+                <a href={qrPng} download={`qr-${mode}.png`} className="flex-1 text-center rounded-full bg-[#0f172a] py-2 text-xs font-bold text-white">
                   Download PNG
                 </a>
               )}

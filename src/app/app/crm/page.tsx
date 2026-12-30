@@ -58,7 +58,7 @@ export default function CrmPage() {
               type="button"
               onClick={() => setTab(t)}
               className={`rounded-full px-4 py-2 text-xs font-bold capitalize ${
-                tab === t ? "bg-[#180b29] text-white" : "bg-white border border-purple-200 text-slate-700"
+                tab === t ? "bg-[#0f172a] text-white" : "bg-white border border-purple-200 text-slate-700"
               }`}
             >
               {t}
@@ -155,7 +155,7 @@ export default function CrmPage() {
                           onClick={() =>
                             callCrm({ action: "dispatch_webhook", leadId: lead.id, webhookUrl: activeHook.webhookUrl })
                           }
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#180b29] px-3.5 py-1.5 text-xs font-bold text-white"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-3.5 py-1.5 text-xs font-bold text-white"
                         >
                           <Send className="h-3.5 w-3.5" /> Fire Webhook
                         </button>

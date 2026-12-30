@@ -18,7 +18,7 @@ function FormattedDeliverable({ text }: { text: string }) {
         if (trimmed === "---") return <hr key={i} className="my-2 border-purple-100" />;
         if (/^#{1,4}\s+/.test(trimmed)) {
           return (
-            <h5 key={i} className="pt-2 text-sm font-black text-[#180b29]">
+            <h5 key={i} className="pt-2 text-sm font-black text-[#0f172a]">
               {trimmed.replace(/^#{1,4}\s+/, "").replace(/\*\*/g, "")}
             </h5>
           );
@@ -28,7 +28,7 @@ function FormattedDeliverable({ text }: { text: string }) {
           <p key={i}>
             {parts.map((part, idx) =>
               part.startsWith("**") && part.endsWith("**") ? (
-                <strong key={idx} className="font-bold text-[#180b29]">
+                <strong key={idx} className="font-bold text-[#0f172a]">
                   {part.slice(2, -2)}
                 </strong>
               ) : (
@@ -190,7 +190,7 @@ export default function StudioPage() {
             }}
             className={`rounded-full px-4 py-2 text-xs font-bold transition border ${
               selectedId === mod.id
-                ? "bg-[#180b29] text-white border-[#180b29]"
+                ? "bg-[#0f172a] text-white border-[#0f172a]"
                 : "bg-white text-slate-700 border-purple-200 hover:bg-purple-50"
             }`}
           >
@@ -263,7 +263,7 @@ export default function StudioPage() {
                 type="button"
                 onClick={startMicDictation}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold ${
-                  listening ? "bg-rose-600 text-white" : "bg-[#180b29] text-white"
+                  listening ? "bg-rose-600 text-white" : "bg-[#0f172a] text-white"
                 }`}
               >
                 <Mic className="h-3.5 w-3.5" />
@@ -349,11 +349,21 @@ export default function StudioPage() {
                 </div>
 
                 {asset.imageUrl && (
-                  <img
-                    src={asset.imageUrl}
-                    alt={asset.title}
-                    className="max-h-96 rounded-2xl border border-purple-100 object-cover"
-                  />
+                  <div className="space-y-2">
+                    <img
+                      src={asset.imageUrl}
+                      alt={asset.title}
+                      className="max-h-96 rounded-2xl border border-slate-200 object-cover"
+                    />
+                    <a
+                      href="https://www.photopea.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3.5 py-1.5 text-xs font-bold text-sky-900 hover:bg-sky-100"
+                    >
+                      Edit Creative in Photopea (Free Web Editor) <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 )}
 
                 {asset.studio === "website" ? (

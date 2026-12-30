@@ -36,10 +36,10 @@ import { playSfx } from "@/lib/sfx";
 const STUDIO_CARDS = [
   { name: "AI images", desc: "Ad creatives, posters & social visuals.", icon: ImageIcon, soon: false },
   { name: "AI videos", desc: "Remotion reels & video ad storyboards.", icon: Film, soon: false },
-  { name: "AI avatars", desc: "Digital spokesperson video presenters.", icon: UserCheck, soon: true },
+  { name: "AI avatars", desc: "Spokesperson video scripts & presenter flows.", icon: UserCheck, soon: false },
   { name: "Websites", desc: "Live hosted landing pages + AI chat.", icon: Globe, soon: false },
   { name: "Voice agent tests", desc: "Talk to an AI receptionist in-browser.", icon: PhoneCall, soon: false },
-  { name: "Workflows", desc: "AI reply drafts, emails & webhooks.", icon: Workflow, soon: false },
+  { name: "Meta Ads AI", desc: "AI campaigns, live Graph API & CPL autopilot.", icon: Workflow, soon: false },
   { name: "Research", desc: "Competitor scan, ICP & offer builder.", icon: Search, soon: false },
   { name: "Presentations", desc: "Client pitch decks in plain English.", icon: Presentation, soon: false },
 ];
@@ -71,13 +71,13 @@ export function LandingSections() {
   const currentDemo = DEMO_STEPS[activeStep];
 
   return (
-    <div id="top" className="min-h-screen bg-white text-[#180b29]">
+    <div id="top" className="min-h-screen bg-white text-[#0f172a]">
       <Navbar currency={currency} onCurrencyChange={setCurrency} />
 
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#fdf2f8] via-[#f5f3ff] to-white pt-32 pb-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f0f9ff] via-[#f8fafc] to-white pt-32 pb-20">
         <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-purple-300/30 blur-3xl" />
-        <div className="pointer-events-none absolute top-24 -left-20 h-72 w-72 rounded-full bg-pink-300/30 blur-3xl" />
+        <div className="pointer-events-none absolute top-24 -left-20 h-72 w-72 rounded-full bg-cyan-300/25 blur-3xl" />
 
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-6">
@@ -86,7 +86,7 @@ export function LandingSections() {
               <span>DigitalMasW Agency OS · 100 free credits to start</span>
             </div>
 
-            <h1 className="text-4xl font-black tracking-tight text-[#180b29] sm:text-6xl leading-[1.06]">
+            <h1 className="text-4xl font-black tracking-tight text-[#0f172a] sm:text-6xl leading-[1.06]">
               Run an entire marketing agency.{" "}
               <span className="bg-gradient-to-r from-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                 All by yourself.
@@ -109,7 +109,7 @@ export function LandingSections() {
               <a
                 href="#how-it-works"
                 onClick={() => playSfx("click")}
-                className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white px-6 py-3.5 text-base font-semibold text-[#180b29] hover:bg-purple-50 transition"
+                className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white px-6 py-3.5 text-base font-semibold text-[#0f172a] hover:bg-purple-50 transition"
               >
                 Watch how it works ↓
               </a>
@@ -122,14 +122,14 @@ export function LandingSections() {
 
           {/* 3D Glossy Mascot & Client Card Visual */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-[2rem] border border-purple-200/80 bg-gradient-to-br from-purple-100/80 via-white to-pink-100/70 p-6 shadow-2xl shadow-purple-900/10">
+            <div className="relative rounded-[2rem] border border-purple-200/80 bg-gradient-to-br from-purple-100/80 via-white to-cyan-50/70 p-6 shadow-2xl shadow-purple-900/10">
               <div className="flex items-center justify-between pb-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-400 via-purple-600 to-indigo-700 text-lg font-black text-white shadow-lg shadow-purple-500/40 ring-2 ring-white">
                     DM
                   </div>
                   <div>
-                    <p className="text-sm font-extrabold text-[#180b29]">Smile Dental Studio</p>
+                    <p className="text-sm font-extrabold text-[#0f172a]">Smile Dental Studio</p>
                     <p className="text-xs text-purple-700 font-semibold">Active Client Workspace</p>
                   </div>
                 </div>
@@ -180,7 +180,7 @@ export function LandingSections() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50/70 to-pink-50/50 p-6 sm:p-8 lg:grid-cols-12">
+          <div className="mt-10 grid gap-6 rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50/70 to-cyan-50/40 p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-3">
               {COMPETITOR_TOOLS.map((tool) => (
                 <div
@@ -188,7 +188,7 @@ export function LandingSections() {
                   className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 border border-purple-100 shadow-xs"
                 >
                   <div>
-                    <p className="text-sm font-bold text-[#180b29]">{tool.name}</p>
+                    <p className="text-sm font-bold text-[#0f172a]">{tool.name}</p>
                     <p className="text-xs text-slate-500">{tool.category}</p>
                   </div>
                   <div className="text-right">
@@ -203,7 +203,7 @@ export function LandingSections() {
               </p>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#180b29] p-6 text-white">
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#0f172a] p-6 text-white">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-purple-300">
                   5-Tool Monthly Total
@@ -231,7 +231,7 @@ export function LandingSections() {
                   playSfx("click");
                   setCalcOpen(true);
                 }}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#180b29] hover:bg-purple-100 transition"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#0f172a] hover:bg-purple-100 transition"
               >
                 <Calculator className="h-4 w-4 text-purple-600" />
                 Calculate my savings →
@@ -285,7 +285,7 @@ export function LandingSections() {
                         {item.step}
                       </span>
                       <div>
-                        <p className="text-sm font-extrabold text-[#180b29]">{item.title}</p>
+                        <p className="text-sm font-extrabold text-[#0f172a]">{item.title}</p>
                         <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
@@ -305,7 +305,7 @@ export function LandingSections() {
                       Powered by OpenAI + DigitalMasW
                     </span>
                   </div>
-                  <h3 className="text-2xl font-black text-[#180b29]">{currentDemo.sampleTitle}</h3>
+                  <h3 className="text-2xl font-black text-[#0f172a]">{currentDemo.sampleTitle}</h3>
                   <ul className="space-y-3">
                     {currentDemo.sampleBullets.map((b) => (
                       <li
@@ -337,7 +337,7 @@ export function LandingSections() {
       </section>
 
       {/* 4. 8-MODULE STUDIO GRID (DARK SECTION) */}
-      <section id="studio" className="bg-[#140822] py-20 text-white">
+      <section id="studio" className="bg-[#0b1220] py-20 text-white">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-purple-300">
@@ -357,8 +357,8 @@ export function LandingSections() {
               return (
                 <Link
                   key={card.name}
-                  href="/app/studio"
-                  className="group rounded-3xl border border-white/10 bg-white/5 p-6 transition hover:border-purple-400/50 hover:bg-white/10"
+                  href={card.name === "Meta Ads AI" ? "/app/meta-ads" : "/app/studio"}
+                  className="group rounded-3xl border border-white/10 bg-white/5 p-6 transition hover:border-sky-400/50 hover:bg-white/10"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-lg shadow-purple-700/40">
@@ -382,7 +382,7 @@ export function LandingSections() {
       </section>
 
       {/* 5. AI FILMS SHOWCASE */}
-      <section className="bg-[#1b0b2e] py-20 text-white border-t border-white/10">
+      <section className="bg-[#0e1a2b] py-20 text-white border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -432,7 +432,7 @@ export function LandingSections() {
       {/* 6 & 7. RETAINER POSITIONING + CLIENT WORKSPACES */}
       <section className="py-20 bg-white">
         <div className="mx-auto max-w-6xl px-6 space-y-16">
-          <div className="rounded-[2rem] border border-purple-200 bg-gradient-to-br from-[#180b29] to-[#2e1065] p-8 sm:p-10 text-white">
+          <div className="rounded-[2rem] border border-purple-200 bg-gradient-to-br from-[#0f172a] to-[#0c4a6e] p-8 sm:p-10 text-white">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-lg space-y-3">
                 <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
@@ -488,7 +488,7 @@ export function LandingSections() {
                     key={brand}
                     className="rounded-2xl border border-purple-100 bg-white p-4 shadow-xs"
                   >
-                    <p className="text-sm font-extrabold text-[#180b29]">{brand}</p>
+                    <p className="text-sm font-extrabold text-[#0f172a]">{brand}</p>
                     <p className="mt-1 text-xs text-slate-500">Brand Brain · CRM · Portal</p>
                   </div>
                 ))}
@@ -539,8 +539,8 @@ export function LandingSections() {
                 key={plan.id}
                 className={`rounded-3xl border p-7 flex flex-col justify-between ${
                   plan.id === "agency"
-                    ? "border-purple-600 bg-[#180b29] text-white shadow-xl shadow-purple-900/20"
-                    : "border-purple-200 bg-white text-[#180b29]"
+                    ? "border-purple-600 bg-[#0f172a] text-white shadow-xl shadow-purple-900/20"
+                    : "border-purple-200 bg-white text-[#0f172a]"
                 }`}
               >
                 <div className="space-y-4">
@@ -583,7 +583,7 @@ export function LandingSections() {
             ))}
 
             {/* + Each Client Green Launch Card */}
-            <div className="rounded-3xl border border-emerald-400 bg-gradient-to-br from-emerald-50 to-teal-50 p-7 flex flex-col justify-between text-[#180b29]">
+            <div className="rounded-3xl border border-emerald-400 bg-gradient-to-br from-emerald-50 to-teal-50 p-7 flex flex-col justify-between text-[#0f172a]">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-black">{CLIENT_ADDON.name}</h3>
@@ -624,7 +624,7 @@ export function LandingSections() {
       </section>
 
       {/* 10. BOTTOM CTA */}
-      <section className="bg-gradient-to-b from-[#f5f3ff] to-[#ede9fe] py-20 text-center">
+      <section className="bg-gradient-to-b from-[#f8fafc] to-[#e0f2fe] py-20 text-center">
         <div className="mx-auto max-w-3xl px-6 space-y-5">
           <h2 className="text-3xl font-black tracking-tight sm:text-5xl">
             Your AI agency is one prompt away.
@@ -699,7 +699,7 @@ export function LandingSections() {
               </label>
             </div>
 
-            <div className="rounded-2xl bg-[#180b29] p-4 text-white flex items-center justify-between">
+            <div className="rounded-2xl bg-[#0f172a] p-4 text-white flex items-center justify-between">
               <div>
                 <p className="text-xs text-purple-300">Annual savings vs Agency (₹4,999/mo)</p>
                 <p className="text-2xl font-black text-emerald-400">
@@ -709,7 +709,7 @@ export function LandingSections() {
               <button
                 type="button"
                 onClick={() => setCalcOpen(false)}
-                className="rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#180b29]"
+                className="rounded-full bg-white px-5 py-2 text-sm font-extrabold text-[#0f172a]"
               >
                 Done
               </button>

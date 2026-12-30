@@ -43,7 +43,7 @@ function ChargeCalculatorInner() {
     canvas.height = 540;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.fillStyle = "#180b29";
+    ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, 960, 540);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 36px sans-serif";
@@ -136,7 +136,7 @@ function ChargeCalculatorInner() {
           </div>
         </div>
 
-        <div className="space-y-3 rounded-2xl bg-[#180b29] p-6 text-white">
+        <div className="space-y-3 rounded-2xl bg-[#0f172a] p-6 text-white">
           <p className="text-xs font-bold uppercase tracking-wider text-purple-300">
             Recommended Monthly Retainer
           </p>
@@ -168,7 +168,7 @@ function ChargeCalculatorInner() {
             <button
               type="button"
               onClick={downloadCard}
-              className="flex-1 rounded-full bg-white text-[#180b29] py-2 text-xs font-extrabold hover:bg-purple-100"
+              className="flex-1 rounded-full bg-white text-[#0f172a] py-2 text-xs font-extrabold hover:bg-purple-100"
             >
               Download PNG card
             </button>

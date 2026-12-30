@@ -18,7 +18,7 @@ export default async function MadeDetailPage({
   if (!film) notFound();
 
   return (
-    <div className="min-h-screen bg-[#140822] text-white">
+    <div className="min-h-screen bg-[#0b1220] text-white">
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 pt-32 pb-20 space-y-10">
         <div className="space-y-3">

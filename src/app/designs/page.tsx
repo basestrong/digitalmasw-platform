@@ -28,7 +28,7 @@ export default function DesignsIndexPage() {
               className="group rounded-3xl border border-purple-200 bg-white p-6 shadow-xs hover:border-purple-500 hover:shadow-lg transition"
             >
               <div className={`h-2 w-16 rounded-full bg-gradient-to-r ${trade.accent}`} />
-              <h2 className="mt-4 text-xl font-black text-[#180b29] group-hover:text-purple-700">
+              <h2 className="mt-4 text-xl font-black text-[#0f172a] group-hover:text-purple-700">
                 {trade.name}
               </h2>
               <p className="mt-1 text-xs font-semibold text-purple-700">

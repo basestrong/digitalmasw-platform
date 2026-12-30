@@ -39,8 +39,8 @@ export function Navbar({ currency = "INR", onCurrencyChange }: NavbarProps) {
       <nav
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 backdrop-blur-xl transition-colors duration-300 ${
           darkSection
-            ? "border-white/15 bg-[#190b28]/85 text-white shadow-xl shadow-black/30"
-            : "border-purple-200/70 bg-white/80 text-[#180b29] shadow-lg shadow-purple-900/5"
+            ? "border-white/15 bg-[#0b1220]/85 text-white shadow-xl shadow-black/30"
+            : "border-purple-200/70 bg-white/80 text-[#0f172a] shadow-lg shadow-purple-900/5"
         }`}
       >
         <BrandLogo dark={darkSection} />
@@ -95,7 +95,7 @@ export function Navbar({ currency = "INR", onCurrencyChange }: NavbarProps) {
           <Link
             href="/login"
             className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-              darkSection ? "text-white hover:bg-white/10" : "text-[#180b29] hover:bg-purple-50"
+              darkSection ? "text-white hover:bg-white/10" : "text-[#0f172a] hover:bg-purple-50"
             }`}
           >
             Sign in
@@ -121,7 +121,7 @@ export function Navbar({ currency = "INR", onCurrencyChange }: NavbarProps) {
 
       {menuOpen && (
         <div className="mx-auto mt-2 max-w-6xl rounded-3xl border border-purple-200 bg-white p-4 shadow-xl lg:hidden">
-          <div className="flex flex-col gap-3 text-sm font-semibold text-[#180b29]">
+          <div className="flex flex-col gap-3 text-sm font-semibold text-[#0f172a]">
             <Link href="/#savings" onClick={() => setMenuOpen(false)}>Savings</Link>
             <Link href="/#how-it-works" onClick={() => setMenuOpen(false)}>How it works</Link>
             <Link href="/#studio" onClick={() => setMenuOpen(false)}>Studio</Link>

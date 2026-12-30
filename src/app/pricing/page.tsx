@@ -32,7 +32,7 @@ export default function PricingPage() {
               key={plan.id}
               className={`rounded-3xl border p-6 flex flex-col justify-between ${
                 plan.id === "agency"
-                  ? "border-purple-600 bg-[#180b29] text-white shadow-xl"
+                  ? "border-purple-600 bg-[#0f172a] text-white shadow-xl"
                   : "border-purple-200 bg-white"
               }`}
             >

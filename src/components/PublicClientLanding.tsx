@@ -88,7 +88,7 @@ export function PublicClientLanding({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 via-white to-purple-50 text-[#180b29]">
+    <div className="min-h-screen bg-gradient-to-b from-purple-50 via-white to-purple-50 text-[#0f172a]">
       <header className="border-b border-purple-100 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div>
@@ -164,7 +164,7 @@ export function PublicClientLanding({
       <div className="fixed bottom-5 right-5 z-40">
         {chatOpen ? (
           <div className="w-80 rounded-3xl border border-purple-200 bg-white shadow-2xl overflow-hidden flex flex-col">
-            <div className="bg-[#180b29] text-white px-4 py-3 flex items-center justify-between">
+            <div className="bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between">
               <span className="text-xs font-extrabold">{clientName} AI Assistant</span>
               <button type="button" onClick={() => setChatOpen(false)}>
                 <X className="h-4 w-4" />

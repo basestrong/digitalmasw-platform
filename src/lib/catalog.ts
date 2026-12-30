@@ -107,6 +107,7 @@ export interface StudioModule {
     | "research"
     | "ads"
     | "image"
+    | "avatar"
     | "video"
     | "website"
     | "voice"
@@ -139,9 +140,17 @@ export const STUDIO_MODULES: StudioModule[] = [
   {
     id: "image",
     name: "AI Images",
-    shortDesc: "High-converting ad creatives & posters sized for social feeds.",
+    shortDesc: "High-converting ad creatives & posters (+ free Photopea editor link).",
     creditCost: 15,
     placeholder: "e.g., Clean editorial studio visual of a glowing modern dental clinic with warm lighting and confident smile.",
+  },
+  {
+    id: "avatar",
+    name: "AI Avatars",
+    shortDesc: "Spokesperson video script & HeyGen/Fal presenter blueprint.",
+    creditCost: 6,
+    badge: "Script + Hook",
+    placeholder: "e.g., 25-second founder talking-head avatar ad introducing our ₹999 consultation offer.",
   },
   {
     id: "video",
@@ -275,14 +284,14 @@ export interface TradeItem {
 export const TRADES: TradeItem[] = [
   { slug: "dentist", name: "Dental clinic", sampleOffer: "Free 3D Smile Scan + ₹999 Checkup", audience: "Families & professionals within 5 km", accent: "from-violet-600 to-fuchsia-600" },
   { slug: "gym", name: "Gym and fitness", sampleOffer: "7-Day Transformation Pass at ₹499", audience: "Beginners & busy professionals 22–40", accent: "from-purple-600 to-indigo-600" },
-  { slug: "salon", name: "Salon and beauty", sampleOffer: "Bridal & Keratin Glow Package 25% Off", audience: "Women 20–45 looking for weekend self-care", accent: "from-pink-600 to-purple-600" },
+  { slug: "salon", name: "Salon and beauty", sampleOffer: "Bridal & Keratin Glow Package 25% Off", audience: "Women 20–45 looking for weekend self-care", accent: "from-sky-600 to-purple-600" },
   { slug: "real-estate", name: "Real estate", sampleOffer: "Private Site Visit + Floorplan Brochure", audience: "Homebuyers & NRI investors", accent: "from-indigo-600 to-violet-700" },
   { slug: "cafe", name: "Café and restaurant", sampleOffer: "Buy 1 Get 1 Craft Coffee Weekdays", audience: "College students & remote workers nearby", accent: "from-amber-600 to-rose-600" },
   { slug: "coaching", name: "Coaching class", sampleOffer: "Free Demo Class + Career Assessment", audience: "Parents & students preparing for exams", accent: "from-blue-600 to-violet-600" },
   { slug: "boutique", name: "Fashion boutique", sampleOffer: "Festive Custom Tailoring Lookbook", audience: "Wedding shoppers & boutique buyers", accent: "from-rose-600 to-fuchsia-600" },
   { slug: "jewellery", name: "Jewellery shop", sampleOffer: "Zero Making Charges Preview Week", audience: "Bridal families & festive buyers", accent: "from-yellow-600 to-amber-700" },
   { slug: "travel", name: "Travel agency", sampleOffer: "All-Inclusive Couple Itinerary Quote in 10 Min", audience: "Honeymooners & family vacationers", accent: "from-cyan-600 to-indigo-600" },
-  { slug: "bakery", name: "Bakery and sweets", sampleOffer: "Custom Theme Cakes & Corporate Hampers", audience: "Birthday hosts & corporate gifting teams", accent: "from-orange-500 to-pink-600" },
+  { slug: "bakery", name: "Bakery and sweets", sampleOffer: "Custom Theme Cakes & Corporate Hampers", audience: "Birthday hosts & corporate gifting teams", accent: "from-orange-500 to-cyan-600" },
   { slug: "yoga", name: "Yoga studio", sampleOffer: "Morning Mindfulness Trial Week ₹299", audience: "Working adults seeking stress relief", accent: "from-emerald-600 to-teal-700" },
   { slug: "home-repair", name: "Home repair and service", sampleOffer: "60-Min AC & Appliance Inspection ₹199", audience: "Apartment owners & housing societies", accent: "from-slate-700 to-violet-700" },
 ];

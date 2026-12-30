@@ -21,7 +21,7 @@ export default async function ClientPortalPage({
   const invoices = db.invoices.filter((i) => i.clientId === client.id);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-[#180b29]">
+    <div className="min-h-screen bg-slate-50 text-[#0f172a]">
       <header className="border-b border-purple-100 bg-white px-6 py-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <BrandLogo />

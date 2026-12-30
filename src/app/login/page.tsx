@@ -70,9 +70,9 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-12 bg-gradient-to-br from-[#fdf2f8] via-[#f5f3ff] to-[#ede9fe]">
+    <div className="min-h-screen grid lg:grid-cols-12 bg-gradient-to-br from-[#f0f9ff] via-[#f8fafc] to-[#e0f2fe]">
       {/* Left Brand Column */}
-      <div className="hidden lg:flex lg:col-span-6 flex-col justify-between bg-[#140822] p-12 text-white relative overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-6 flex-col justify-between bg-[#0b1220] p-12 text-white relative overflow-hidden">
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-purple-600/30 blur-3xl" />
         <BrandLogo dark />
         <div className="space-y-5 max-w-md relative">
@@ -107,7 +107,7 @@ function LoginForm() {
           )}
 
           <div>
-            <h2 className="text-2xl font-black text-[#180b29]">
+            <h2 className="text-2xl font-black text-[#0f172a]">
               {isSignup ? "Create your free workspace" : "Sign in to DigitalMasW"}
             </h2>
             <p className="mt-1 text-sm text-slate-500">

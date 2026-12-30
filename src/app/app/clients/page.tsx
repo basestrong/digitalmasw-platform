@@ -131,7 +131,7 @@ export default function ClientsPage() {
             placeholder={activeClient.brandNotes || "Key differentiators, timings, FAQs..."}
             className="w-full rounded-xl border border-purple-200 bg-white p-3 text-sm"
           />
-          <button type="submit" className="rounded-full bg-[#180b29] px-5 py-2 text-xs font-bold text-white">
+          <button type="submit" className="rounded-full bg-[#0f172a] px-5 py-2 text-xs font-bold text-white">
             Save Brand Brain
           </button>
         </form>

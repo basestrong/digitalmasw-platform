@@ -199,3 +199,40 @@ create policy "appointments_access" on public.appointments for all using (public
 create policy "invoices_access" on public.invoices for all using (public.is_workspace_member(workspace_id));
 create policy "workflows_access" on public.workflows for all using (public.is_workspace_member(workspace_id));
 create policy "academy_self" on public.academy_progress for all using (user_id = auth.uid());
+
+-- 9. Meta Ads AI Automation Configs & Campaigns
+create table if not exists public.meta_configs (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  client_id uuid not null references public.clients(id) on delete cascade,
+  ad_account_id text not null default '',
+  page_id text not null default '',
+  access_token_encrypted text not null default '',
+  daily_budget_inr integer not null default 1000,
+  auto_pause_cpl_inr integer not null default 250,
+  autopilot_enabled boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.meta_campaigns (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  client_id uuid not null references public.clients(id) on delete cascade,
+  name text not null,
+  objective text not null default 'OUTCOME_LEADS',
+  status text not null default 'draft' check (status in ('draft', 'paused', 'active')),
+  mode text not null default 'sandbox' check (mode in ('sandbox', 'live')),
+  meta_campaign_id text,
+  daily_budget_inr integer not null default 1000,
+  target_cpl_inr integer not null default 250,
+  audience_summary text not null default '',
+  ad_variations jsonb not null default '[]'::jsonb,
+  metrics jsonb not null default '{}'::jsonb,
+  last_autopilot_note text not null default '',
+  created_at timestamptz not null default now()
+);
+
+alter table public.meta_configs enable row level security;
+alter table public.meta_campaigns enable row level security;
+create policy "meta_configs_access" on public.meta_configs for all using (public.is_workspace_member(workspace_id));
+create policy "meta_campaigns_access" on public.meta_campaigns for all using (public.is_workspace_member(workspace_id));

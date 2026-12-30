@@ -108,7 +108,7 @@ export default function AppOverviewPage() {
           <p className="mt-1 text-3xl font-black">₹{totalRetainer.toLocaleString("en-IN")}</p>
           <p className="text-xs text-slate-500 mt-1">Across {data.clients.length} client(s)</p>
         </div>
-        <div className="rounded-3xl border border-purple-200 bg-[#180b29] p-5 text-white">
+        <div className="rounded-3xl border border-purple-200 bg-[#0f172a] p-5 text-white">
           <p className="text-xs font-bold text-purple-300">Available Credits</p>
           <p className="mt-1 text-3xl font-black">{data.workspace.creditBalance}</p>
           <p className="text-xs text-purple-200/75 mt-1">

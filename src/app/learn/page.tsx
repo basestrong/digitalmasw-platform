@@ -51,7 +51,7 @@ export default function LearnPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 pt-32 pb-20 space-y-8">
-        <div className="rounded-3xl bg-gradient-to-br from-[#180b29] to-purple-900 p-8 text-white flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0f172a] to-purple-900 p-8 text-white flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2 max-w-xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-purple-200">
               <GraduationCap className="h-4 w-4" /> DigitalMasW Academy

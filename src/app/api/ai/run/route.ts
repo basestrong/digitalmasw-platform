@@ -133,6 +133,8 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
       userPrompt = `Task: Conduct local market & offer research.\nBrief: ${prompt}\n${competitorSnippet ? `Competitor Page Extract:\n${competitorSnippet}` : ""}\nOutput sections: 1) Target Audience & Pain Points, 2) Competitor Gap Analysis, 3) Recommended Irresistible Front-End Offer, 4) 3 Campaign Angles.`;
     } else if (body.studio === "ads") {
       userPrompt = `Task: Write 3 Meta/Instagram Ad variations (Hook, Primary Text, Headline, CTA) + 2 WhatsApp Broadcast messages.\nBrief: ${prompt}`;
+    } else if (body.studio === "avatar") {
+      userPrompt = `Task: Create a ready-to-record AI Avatar / Spokesperson video package (25-35 seconds).\nBrief: ${prompt}\nInclude: Spoken Script (natural pauses), Avatar Framing & Wardrobe Prompt, Captions, and CTA Overlay.`;
     } else if (body.studio === "video") {
       userPrompt = `Task: Create a Remotion-ready short vertical Reel storyboard (30-45 sec).\nBrief: ${prompt}\nFormat each scene with: [Timecode], [Visual/Remotion Motion Cue], [On-Screen Hook Text], [Voiceover Script].`;
     } else if (body.studio === "website") {

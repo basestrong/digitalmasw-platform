@@ -213,7 +213,7 @@ export default function GstInvoicePage() {
             <div className="flex items-center gap-4">
               {upiQr && <img src={upiQr} alt="UPI Payment QR" className="h-24 w-24 border rounded-xl p-1" />}
               <div className="text-xs space-y-1 text-slate-600">
-                <p className="font-bold text-[#180b29]">Scan to Pay via UPI</p>
+                <p className="font-bold text-[#0f172a]">Scan to Pay via UPI</p>
                 <p>{upiId}</p>
                 <p className="italic">{numberToIndianWords(grandTotal)}</p>
               </div>

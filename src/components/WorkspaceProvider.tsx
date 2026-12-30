@@ -14,6 +14,7 @@ import {
   GraduationCap,
   LogOut,
   ExternalLink,
+  Megaphone,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import type {
@@ -67,6 +68,7 @@ export function useWorkspace() {
 const NAV_ITEMS = [
   { href: "/app", label: "Overview", icon: LayoutDashboard },
   { href: "/app/studio", label: "AI Studios", icon: Sparkles },
+  { href: "/app/meta-ads", label: "Meta Ads AI", icon: Megaphone },
   { href: "/app/crm", label: "CRM & Leads", icon: Users },
   { href: "/app/workflows", label: "Workflows", icon: Workflow },
   { href: "/app/clients", label: "Clients & Brand", icon: Briefcase },
@@ -138,7 +140,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     <WorkspaceContext.Provider value={{ data, loading, activeClient, setActiveClientId, refresh }}>
       <div className="min-h-screen bg-slate-50 lg:flex">
         {/* Sidebar */}
-        <aside className="w-full border-b border-purple-200 bg-[#140822] text-white lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r flex flex-col justify-between p-5">
+        <aside className="w-full border-b border-slate-800 bg-[#0b1220] text-white lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r flex flex-col justify-between p-4 sm:p-5">
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <BrandLogo dark />
@@ -155,7 +157,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
               <select
                 value={activeClient?.id || ""}
                 onChange={(e) => setActiveClientId(e.target.value)}
-                className="w-full rounded-xl bg-[#25113d] px-3 py-2 text-xs font-bold text-white outline-none border border-white/15"
+                className="w-full rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white outline-none border border-white/15"
               >
                 {data.clients.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -175,17 +177,17 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            {/* Nav */}
-            <nav className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
+            {/* Nav — horizontally scrollable row on small mobile, clean vertical stack on desktop */}
+            <nav className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-purple-100 hover:bg-white/10 transition"
+                    className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-sky-100 hover:bg-white/10 transition whitespace-nowrap"
                   >
-                    <Icon className="h-4 w-4 text-purple-300" />
+                    <Icon className="h-4 w-4 text-sky-400" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -220,7 +222,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Main Workspace Canvas */}
-        <main className="flex-1 p-6 lg:p-10 max-w-6xl">{children}</main>
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl">{children}</main>
       </div>
     </WorkspaceContext.Provider>
   );

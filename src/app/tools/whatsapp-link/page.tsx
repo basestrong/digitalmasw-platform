@@ -25,10 +25,10 @@ export default function WhatsAppLinkPage() {
   const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 
   useEffect(() => {
-    QRCode.toDataURL(waUrl, { width: 420, margin: 2, color: { dark: "#180b29", light: "#ffffff" } })
+    QRCode.toDataURL(waUrl, { width: 420, margin: 2, color: { dark: "#0f172a", light: "#ffffff" } })
       .then(setQrPng)
       .catch(() => undefined);
-    QRCode.toString(waUrl, { type: "svg", margin: 2, color: { dark: "#180b29", light: "#ffffff" } })
+    QRCode.toString(waUrl, { type: "svg", margin: 2, color: { dark: "#0f172a", light: "#ffffff" } })
       .then(setQrSvg)
       .catch(() => undefined);
   }, [waUrl]);
@@ -134,7 +134,7 @@ export default function WhatsAppLinkPage() {
                 <a
                   href={qrPng}
                   download="whatsapp-qr.png"
-                  className="flex-1 rounded-full bg-[#180b29] py-2 text-xs font-bold text-white"
+                  className="flex-1 rounded-full bg-[#0f172a] py-2 text-xs font-bold text-white"
                 >
                   PNG
                 </a>

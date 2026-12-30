@@ -140,6 +140,37 @@ export interface AcademyProgressRecord {
   completedLessonIds: string[];
 }
 
+export interface MetaConfigRecord {
+  id: string;
+  workspaceId: string;
+  clientId: string;
+  adAccountId: string;
+  pageId: string;
+  accessToken: string;
+  dailyBudgetInr: number;
+  autoPauseCplInr: number;
+  autopilotEnabled: boolean;
+  updatedAt: string;
+}
+
+export interface MetaCampaignRecord {
+  id: string;
+  workspaceId: string;
+  clientId: string;
+  name: string;
+  objective: string;
+  status: "draft" | "paused" | "active";
+  mode: "sandbox" | "live";
+  metaCampaignId?: string;
+  dailyBudgetInr: number;
+  targetCplInr: number;
+  audienceSummary: string;
+  adVariations: { hook: string; primaryText: string; headline: string; cta: string; imagePrompt: string }[];
+  metrics: { spendInr: number; impressions: number; clicks: number; leads: number; cplInr: number };
+  lastAutopilotNote: string;
+  createdAt: string;
+}
+
 interface LocalDB {
   users: UserRecord[];
   workspaces: WorkspaceRecord[];
@@ -153,6 +184,8 @@ interface LocalDB {
   invoices: InvoiceRecord[];
   workflows: WorkflowRecord[];
   academyProgress: AcademyProgressRecord[];
+  metaConfigs: MetaConfigRecord[];
+  metaCampaigns: MetaCampaignRecord[];
 }
 
 const DATA_DIR = process.env.VERCEL
@@ -203,6 +236,8 @@ function emptyDb(): LocalDB {
     invoices: [],
     workflows: [],
     academyProgress: [],
+    metaConfigs: [],
+    metaCampaigns: [],
   };
 }
 

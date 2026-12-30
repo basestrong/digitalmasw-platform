@@ -32,7 +32,7 @@ export default function CreditsPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-3xl bg-[#180b29] p-6 text-white">
+        <div className="rounded-3xl bg-[#0f172a] p-6 text-white">
           <p className="text-xs text-purple-300 font-bold uppercase">Current Balance</p>
           <p className="mt-1 text-4xl font-black">{data.workspace.creditBalance}</p>
           <p className="text-xs text-purple-200/80 mt-2">Never expires</p>

@@ -44,7 +44,7 @@ export default async function TradeFormatTemplatePage({
               <p className="text-sm opacity-90">
                 Built for {trade.audience}. Claim your priority booking in 30 seconds via WhatsApp or quick form.
               </p>
-              <div className="inline-block rounded-full bg-white px-5 py-2.5 text-xs font-black text-[#180b29]">
+              <div className="inline-block rounded-full bg-white px-5 py-2.5 text-xs font-black text-[#0f172a]">
                 Book Now · Limited Slots
               </div>
             </div>
