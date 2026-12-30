@@ -5,42 +5,10 @@ import Link from "next/link";
 import { Sparkles, Mic, Volume2, ExternalLink, Copy, Check } from "lucide-react";
 import { useWorkspace } from "@/components/WorkspaceProvider";
 import { STUDIO_MODULES, type StudioModule } from "@/lib/catalog";
+import { FormattedText } from "@/components/FormattedText";
 import { playSfx } from "@/lib/sfx";
 
 const RUNNABLE_STUDIOS = STUDIO_MODULES.filter((m) => m.id !== "ask");
-
-function FormattedDeliverable({ text }: { text: string }) {
-  return (
-    <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
-      {text.split("\n").map((line, i) => {
-        const trimmed = line.trim();
-        if (!trimmed) return <div key={i} className="h-1" />;
-        if (trimmed === "---") return <hr key={i} className="my-2 border-purple-100" />;
-        if (/^#{1,4}\s+/.test(trimmed)) {
-          return (
-            <h5 key={i} className="pt-2 text-sm font-black text-[#0f172a]">
-              {trimmed.replace(/^#{1,4}\s+/, "").replace(/\*\*/g, "")}
-            </h5>
-          );
-        }
-        const parts = trimmed.split(/(\*\*[^*]+\*\*)/g);
-        return (
-          <p key={i}>
-            {parts.map((part, idx) =>
-              part.startsWith("**") && part.endsWith("**") ? (
-                <strong key={idx} className="font-bold text-[#0f172a]">
-                  {part.slice(2, -2)}
-                </strong>
-              ) : (
-                <span key={idx}>{part}</span>
-              )
-            )}
-          </p>
-        );
-      })}
-    </div>
-  );
-}
 
 export default function StudioPage() {
   const { data, activeClient, refresh } = useWorkspace();
@@ -379,7 +347,7 @@ export default function StudioPage() {
                     </Link>
                   </div>
                 ) : (
-                  <FormattedDeliverable text={asset.content} />
+                  <FormattedText text={asset.content} />
                 )}
               </div>
             ))}

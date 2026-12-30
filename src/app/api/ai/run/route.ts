@@ -52,6 +52,12 @@ export async function POST(req: NextRequest) {
 
   // Voice simulation test turns cost 1 credit; creating/saving full asset uses studioMeta.creditCost
   const isVoiceTurn = body.studio === "voice" && Array.isArray(body.voiceHistory);
+  const wantsWebsiteFromAsk =
+    body.studio === "ask" &&
+    /\b(website|landing\s*page|web\s*page|webpage|\blp\b|build.*page|make.*page|create.*page|create.*site|build.*site)\b/i.test(
+      prompt
+    );
+  const effectiveStudio = wantsWebsiteFromAsk ? "website" : body.studio;
   const creditCost = isVoiceTurn ? 1 : studioMeta.creditCost;
 
   const reservation = reserveCredits(
@@ -137,7 +143,7 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
       userPrompt = `Task: Create a ready-to-record AI Avatar / Spokesperson video package (25-35 seconds).\nBrief: ${prompt}\nInclude: Spoken Script (natural pauses), Avatar Framing & Wardrobe Prompt, Captions, and CTA Overlay.`;
     } else if (body.studio === "video") {
       userPrompt = `Task: Create a Remotion-ready short vertical Reel storyboard (30-45 sec).\nBrief: ${prompt}\nFormat each scene with: [Timecode], [Visual/Remotion Motion Cue], [On-Screen Hook Text], [Voiceover Script].`;
-    } else if (body.studio === "website") {
+    } else if (effectiveStudio === "website") {
       model = process.env.OPENAI_PRO_MODEL || model;
       systemPrompt = `You are a conversion-focused landing page architect. Return STRICT valid JSON only (no markdown fences) with keys: "headline" (string), "subheadline" (string), "ctaText" (string), "highlights" (array of 3 concise bullet strings), "faqs" (array of 3 objects {"q": string, "a": string}).\n\n${clientContext}`;
       userPrompt = `Build landing page copy for: ${prompt}`;
@@ -162,14 +168,15 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
     const aiResult = await generateTextWithOpenAI({ systemPrompt, userPrompt, model });
 
     let finalContent = aiResult.text;
-    if (body.studio === "website") {
+    let builtWebsiteData: Record<string, unknown> | null = null;
+    if (effectiveStudio === "website") {
       // Ensure valid JSON structure for hosted /p/[slug] renderer
       const cleaned = aiResult.text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
       try {
-        const parsed = JSON.parse(cleaned) as Record<string, unknown>;
-        finalContent = JSON.stringify(parsed);
+        builtWebsiteData = JSON.parse(cleaned) as Record<string, unknown>;
+        finalContent = JSON.stringify(builtWebsiteData);
       } catch {
-        finalContent = JSON.stringify({
+        builtWebsiteData = {
           headline: `${client.name}: ${client.offer}`,
           subheadline: cleaned.slice(0, 220),
           ctaText: "Book Your Slot Now",
@@ -182,12 +189,13 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
             { q: "How soon do you confirm?", a: "Our team responds within minutes on WhatsApp or call." },
             { q: "What happens after I submit?", a: "We lock in your preferred slot and send directions." },
           ],
-        });
+        };
+        finalContent = JSON.stringify(builtWebsiteData);
       }
     }
 
     const dbAfter = readDb();
-    commitCredits(dbAfter, workspace.id, user.id, body.studio, `Completed ${studioMeta.name}`);
+    commitCredits(dbAfter, workspace.id, user.id, effectiveStudio, `Completed ${studioMeta.name}`);
 
     if (isVoiceTurn && !body.saveAsset) {
       writeDb(dbAfter);
@@ -203,8 +211,11 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
       id: uid("ast"),
       workspaceId: workspace.id,
       clientId: client.id,
-      studio: body.studio,
-      title: `${studioMeta.name} · ${client.name}`,
+      studio: effectiveStudio,
+      title:
+        effectiveStudio === "website"
+          ? `Live Landing Page · ${client.name}`
+          : `${studioMeta.name} · ${client.name}`,
       prompt,
       content: finalContent,
       creditsUsed: creditCost,
@@ -217,6 +228,9 @@ Baseline Enquiries/mo: ${client.baselineEnquiries}, Baseline Bookings/mo: ${clie
     return NextResponse.json({
       ok: true,
       asset,
+      builtWebsite: effectiveStudio === "website",
+      liveUrl: effectiveStudio === "website" ? `/p/${client.publicSlug}` : undefined,
+      websiteData: builtWebsiteData,
       replyText: finalContent,
       creditBalance: updatedWs?.creditBalance ?? 0,
     });
